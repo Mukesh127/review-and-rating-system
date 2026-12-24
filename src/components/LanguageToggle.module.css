@@ -1,0 +1,30 @@
+.toggleContainer {
+  display: inline-flex;
+  background-color: var(--gray-100);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.toggleBtn {
+  height: 36px;
+  width: 100px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-500);
+  transition: all 150ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggleBtn.active {
+  background-color: var(--color-surface);
+  color: var(--blue-700);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+.toggleBtn:not(.active):hover {
+  color: var(--gray-800);
+}

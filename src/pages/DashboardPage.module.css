@@ -1,0 +1,986 @@
+/* ===================== PAGE SHELL ===================== */
+.pageContainer {
+  padding: var(--space-6) var(--page-gutter) var(--space-12);
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===================== PAGE HEADER =====================
+   Reworked into a soft "hero" band. The old flat white bar with a small
+   icon was the dullest thing on the page.                               */
+/* A shared two-row grid rather than two independently-centred flex columns.
+   Previously the left block (50.8px) and right block (57.2px) each centred
+   themselves, so their rows splayed: the quarter badge sat 3px above the
+   greeting and the date 5px below the role-pill line. On a grid the rows are
+   the same rows, so they line up by construction and stay aligned whatever
+   the text length. */
+.pageHeader {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: 4px;
+  background:
+    var(--gradient-mesh),
+    linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-raised) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-7);
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  animation: fadeDown 400ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Wrappers dissolve into the grid so greeting/sub and badge/date become
+   siblings sharing rows. Plain layout divs, so no semantics are lost. */
+.headerLeft,
+/* Only the unclassed text wrapper — `> div` also matched .headerIcon (a direct
+   div child), and display:contents removed its box, taking the gradient tile
+   with it. The wrapper carries no class attribute, so :not([class]) is exact. */
+.headerLeft > div:not([class]),
+.headerRight {
+  display: contents;
+}
+
+.headerIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-primary);
+}
+
+.greeting {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
+}
+
+.greetingSub {
+  font-size: 13.5px;
+  color: var(--color-muted-fg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.rolePill {
+  background: var(--color-primary-soft);
+  color: var(--brand-700);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-full);
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Explicit placement — row 1 holds greeting + quarter, row 2 sub + date */
+.headerIcon    { grid-column: 1; grid-row: 1 / span 2; }
+.greeting      { grid-column: 2; grid-row: 1; }
+.greetingSub   { grid-column: 2; grid-row: 2; }
+.quarterBadge  { grid-column: 3; grid-row: 1; justify-self: end; }
+.dateBadge     { grid-column: 3; grid-row: 2; justify-self: end; }
+
+.quarterBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-700);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.dateBadge {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  font-weight: 500;
+}
+
+/* ===================== DASHBOARD STACK ===================== */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ===================== STAT GRIDS =====================
+   Explicit column counts rather than auto-fit: with 6 cards, auto-fit
+   lands on 5 across and orphans the sixth onto its own row. */
+.statsGrid6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.statsGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Wide desktop: all six fit comfortably on one row */
+@media (min-width: 1400px) {
+  .statsGrid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .statsGrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===================== SECTION CARD ===================== */
+.cardSection {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  min-width: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+
+.sectionSub {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  margin: 0;
+}
+
+/* ===================== BUTTONS ===================== */
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  cursor: pointer;
+  transition: background var(--ease-fast), border-color var(--ease-fast), color var(--ease-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btnOutline:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--brand-300);
+  color: var(--brand-700);
+}
+
+.btnTextLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: color var(--ease-fast);
+  flex-shrink: 0;
+}
+
+.btnTextLink:hover { color: var(--brand-800); }
+
+/* ===================== CATEGORY GRID ===================== */
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.catCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: border-color var(--ease-fast), background var(--ease-fast),
+              transform var(--ease-fast), box-shadow var(--ease-fast);
+  background: var(--neutral-50);
+  min-width: 0;
+}
+
+.catCard:hover {
+  border-color: var(--brand-200);
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.catCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+}
+
+.catCardLabel {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--neutral-800);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catCardMeta {
+  font-size: 11.5px;
+  color: var(--color-muted-fg);
+  margin-bottom: 10px;
+}
+
+/* ===================== MATRIX TABLE ===================== */
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overscroll-behavior-x: contain;
+  /* Fades the right edge so a scrollable table is discoverable on mobile */
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, rgba(255,255,255,0)) left / 40px 100% no-repeat,
+    linear-gradient(to left, var(--color-surface) 30%, rgba(255,255,255,0)) right / 40px 100% no-repeat,
+    var(--color-surface);
+}
+
+.matrixTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  min-width: 560px;
+}
+
+.matrixTable th {
+  text-align: center;
+  padding: 12px;
+  color: var(--color-muted-fg);
+  font-weight: 700;
+  font-size: 11px;
+  background: var(--neutral-50);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.matrixTable th:first-child {
+  text-align: left;
+  padding-left: 16px;
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.matrixTable td {
+  padding: 12px;
+  border-bottom: 1px solid var(--neutral-100);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.matrixRow {
+  cursor: pointer;
+  transition: background var(--ease-fast);
+}
+
+.matrixRow:hover td {
+  background: var(--color-primary-soft);
+}
+
+.matrixTable tr:last-child td {
+  border-bottom: none;
+}
+
+.artTitleColumn {
+  font-weight: 500;
+  color: var(--neutral-800);
+  max-width: 320px;
+  text-align: left !important;
+  padding-left: 16px !important;
+}
+
+/* The cell itself stays a real table-cell; the chip inside is what gets
+   the inline-flex treatment. */
+.statusCell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cellDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-success-soft);
+  color: var(--color-success-fg);
+  font-weight: 650;
+  font-size: 12px;
+  border-radius: var(--radius-xs);
+  padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cellEmpty {
+  display: inline-block;
+  color: var(--color-muted-fg);
+  font-size: 16px;
+}
+
+.cellPending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotAmber {
+  width: 8px;
+  height: 8px;
+  background: var(--color-warning-mid);
+  border-radius: 50%;
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* =====================================================================
+   EDITOR REVIEW MATRIX — narrow-screen card view
+   The cross-tab above is the right shape on desktop; below 900px it is
+   pivoted to one card per article so nothing hides behind a scrollbar.
+   ===================================================================== */
+.matrixCards {
+  display: none;   /* table is authoritative until the breakpoint */
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.matrixCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--neutral-50);
+  cursor: pointer;
+  transition: border-color var(--ease-fast), background var(--ease-fast), box-shadow var(--ease-fast);
+}
+
+.matrixCard:active {
+  border-color: var(--brand-300);
+  background: var(--color-primary-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.matrixCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.matrixCardTitle {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+
+.matrixCardChevron {
+  color: var(--color-subtle-fg);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.matrixCardMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.matrixCount {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-muted-fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrixMiniTrack {
+  flex: 1;
+  height: 5px;
+  background: var(--neutral-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  min-width: 40px;
+}
+
+.matrixMiniFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-400), var(--brand-600));
+  border-radius: var(--radius-full);
+  transition: width 800ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---- editor status chips ---- */
+.editorChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 5px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  max-width: 100%;
+}
+
+.chipDone {
+  background: var(--color-success-soft);
+  border-color: #b6e7d5;
+  color: var(--color-success-fg);
+}
+
+.chipPending {
+  background: var(--saffron-50);
+  border-color: var(--saffron-200);
+  color: var(--saffron-800);
+}
+
+.chipAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  flex-shrink: 0;
+  /* Solid fills, not the themed ones — see the token comment in index.css */
+  background: var(--color-primary-solid);
+}
+
+.chipDone .chipAvatar    { background: var(--color-success-solid); }
+.chipPending .chipAvatar { background: var(--color-saffron-solid); }
+
+.chipName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipScore {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  /* Status is never colour-only — each chip carries an icon and a word/number */
+  padding-left: 5px;
+  border-left: 1px solid currentColor;
+  opacity: 0.95;
+}
+
+.matrixNoEditors {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  font-style: italic;
+}
+
+/* ===================== ARTICLE CARDS (Author) ===================== */
+.articleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.articleCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--ease-fast), box-shadow var(--ease-fast), transform var(--ease-fast);
+  background: var(--color-surface);
+}
+
+.articleCard:hover {
+  border-color: var(--brand-200);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.articleCardInner {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.articleCardLeft {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  border-right: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.articleCardRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-5);
+  gap: 6px;
+  min-width: 108px;
+  background: var(--neutral-50);
+}
+
+.articleCardMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.artDate {
+  font-size: 11.5px;
+  color: var(--color-muted-fg);
+}
+
+.artTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin-bottom: 5px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+.artExcerpt {
+  font-size: 13px;
+  color: var(--color-muted-fg);
+  line-height: 1.55;
+}
+
+.scoreChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-success-soft);
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  min-width: 64px;
+}
+
+.scoreNum {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-success-fg);
+  line-height: 1;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreLabel {
+  font-size: 10px;
+  color: var(--color-success-fg);
+  font-weight: 600;
+  opacity: 0.72;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pendingChip {
+  background: var(--color-warning-soft);
+  color: var(--color-warning-fg);
+  border-radius: var(--radius-xs);
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.reviewsMini {
+  font-size: 11px;
+  color: var(--color-muted-fg);
+  font-weight: 500;
+}
+
+/* ===================== PROGRESS SECTION (Editor) ===================== */
+.progressSection {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.progressLabel {
+  font-size: var(--text-md);
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-foreground);
+  margin-bottom: 3px;
+  letter-spacing: var(--tracking-tight);
+}
+
+.progressSub {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+}
+
+.progressPct {
+  font-size: clamp(26px, 3.5vw, 32px);
+  font-weight: 800;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trackLarge {
+  height: 10px;
+  background: var(--neutral-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.fillLarge {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-400), var(--brand-600));
+  border-radius: var(--radius-full);
+  transition: width 1.2s cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.fillLarge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: sweep 2.5s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1px;
+}
+
+.step {
+  font-size: 11px;
+  color: var(--neutral-300);
+  font-weight: 600;
+  transition: color var(--ease-slow);
+}
+
+.stepDone {
+  color: var(--brand-500);
+}
+
+/* ===================== TWO COL GRID ===================== */
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ===================== REVIEW LIST (Editor) ===================== */
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reviewRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 13px 15px;
+  min-height: 56px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color var(--ease-fast), background var(--ease-fast), transform var(--ease-fast);
+  background: var(--neutral-50);
+}
+
+.reviewRow:hover {
+  border-color: var(--brand-200);
+  background: var(--color-primary-soft);
+  transform: translateX(3px);
+}
+
+.reviewDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reviewDot[data-status="pending"] {
+  background: var(--color-warning-mid);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  animation: blink 2s ease-in-out infinite;
+}
+
+.reviewDot[data-status="done"] {
+  background: var(--color-success-mid);
+}
+
+.reviewContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.reviewTitle {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--neutral-800);
+  line-height: 1.35;
+}
+
+.reviewMeta {
+  font-size: 11.5px;
+  color: var(--color-muted-fg);
+  margin-top: 3px;
+}
+
+.reviewAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--color-primary);
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--ease-fast), transform var(--ease-fast);
+}
+
+.reviewRow:hover .reviewAction {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* No hover on touch — keep the action visible */
+@media (pointer: coarse) {
+  .reviewAction { opacity: 0.7; transform: none; }
+}
+
+/* ===================== EMPTY / CAUGHT-UP STATES ===================== */
+.allCaughtUp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  color: var(--color-success-mid);
+}
+
+.allCaughtUp p {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-success-fg);
+}
+
+.allCaughtUp span {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+}
+
+.emptyState {
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+}
+
+.emptyState p {
+  font-size: 13.5px;
+  color: var(--color-muted-fg);
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 900px) {
+  /*
+    Back to stacked flex below this width. The grid exists to align two
+    side-by-side columns; once they stack there is nothing to align across,
+    and keeping the grid made the quarter badge size column 1 and indent the
+    greeting by ~135px.
+  */
+  .pageHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .headerLeft {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .headerLeft > div:not([class]) { display: block; }
+
+  .headerRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  /* Drop the explicit grid placement so flex ordering takes over */
+  .headerIcon,
+  .greeting,
+  .greetingSub,
+  .quarterBadge,
+  .dateBadge { grid-column: auto; grid-row: auto; justify-self: auto; }
+
+  .greeting { margin-bottom: 4px; }
+
+  /* Swap the cross-tab for the pivoted card view */
+  .tableWrapper { display: none; }
+  .matrixCards  { display: flex; }
+
+}
+
+@media (max-width: 640px) {
+  .pageContainer { padding: var(--space-4) var(--page-gutter) var(--space-10); }
+
+  .pageHeader {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .headerIcon { width: 42px; height: 42px; }
+
+  .cardSection,
+  .progressSection {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Two KPI cards per row stays readable down to 320px */
+  .statsGrid6,
+  .statsGrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+
+  .categoryGrid { grid-template-columns: 1fr; }
+
+  /* Score block moves under the copy instead of squeezing it */
+  .articleCardInner { flex-direction: column; }
+  .articleCardLeft  { border-right: none; border-bottom: 1px solid var(--color-border); }
+  .articleCardRight {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    background: none;
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .progressHeader { flex-direction: column; gap: var(--space-2); }
+
+  /* Steps get cramped under ~420px; drop the middle markers */
+  .progressSteps .step:nth-child(even) { display: none; }
+}
+
+@media (max-width: 380px) {
+  .statsGrid6,
+  .statsGrid4 { grid-template-columns: 1fr; }
+}

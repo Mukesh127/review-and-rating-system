@@ -1,0 +1,330 @@
+/* ===================== SHELL ===================== */
+/* Desktop (>=1024px): a static column.
+   Below that: an off-canvas drawer translated out of view.            */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100dvh;
+  background: var(--gradient-sidebar);
+  color: var(--sidebar-fg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--sidebar-border);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  overscroll-behavior: contain;
+}
+
+/* ===================== BRAND HEADER ===================== */
+.brandHeader {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--sidebar-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brandLogo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--sidebar-fg-strong);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  /* Subtle brand sheen — reads far less flat than solid white */
+  background: var(--sidebar-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brandTag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sidebar-fg-dim);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+/* Drawer dismiss — hidden on desktop where the sidebar is permanent */
+.closeBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--sidebar-fg-dim);
+  background: var(--sidebar-hover);
+  flex-shrink: 0;
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.closeBtn:hover {
+  color: var(--sidebar-fg-strong);
+  background: var(--sidebar-border);
+}
+
+/* ===================== QUARTER SELECTOR ===================== */
+.quarterSelector {
+  padding: 18px 16px 16px;
+  border-bottom: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+.quarterLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--sidebar-label);
+  letter-spacing: var(--tracking-label);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* The quarter control is a SelectMenu now — the native <select> option list
+   could not be styled and Chrome mis-anchored it inside the transformed
+   drawer. Its styling lives in SelectMenu.module.css (variant="dark"). */
+
+/* ===================== NAV SECTIONS ===================== */
+.navSection {
+  padding: 16px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.sectionLabel {
+  font-size: 10px;
+  color: var(--sidebar-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  padding: 0 10px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* ===================== NAV ITEMS ===================== */
+.navItem {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: var(--sidebar-fg);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--ease-fast), background var(--ease-fast);
+  text-align: left;
+  border-radius: var(--radius-sm);
+  gap: 10px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.navItem svg {
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity var(--ease-fast);
+}
+
+.navItem:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-fg-strong);
+}
+
+.navItem:hover svg { opacity: 1; }
+
+.navItem.active {
+  background: var(--sidebar-active);
+  color: var(--sidebar-fg-strong);
+  font-weight: 600;
+}
+
+.navItem.active svg { opacity: 1; color: var(--sidebar-accent); }
+
+/* Left accent bar marks current location */
+.navItem.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  background: var(--sidebar-accent);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Category row layout */
+.catLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.catName {
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===================== BADGE ===================== */
+.badge {
+  background: var(--sidebar-badge-bg);
+  color: var(--sidebar-badge-fg);
+  border: 1px solid var(--sidebar-badge-bd);
+  font-size: 10.5px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===================== SPACER ===================== */
+.spacer { flex: 1; min-height: 20px; }
+
+/* ===================== USER BLOCK ===================== */
+.userBlock {
+  padding: 14px;
+  margin: 0 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--sidebar-border);
+  background: var(--sidebar-user-bg);
+  flex-shrink: 0;
+}
+
+.userInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+/* White initials sit on these, so the light stop must clear 4.5:1 —
+   the old -500 stops measured 4.2 (violet) and 2.4 (teal). */
+.avatar-admin  { background: linear-gradient(135deg, var(--violet-600), var(--violet-700)); }
+.avatar-editor { background: linear-gradient(135deg, var(--brand-600), var(--brand-800)); }
+.avatar-author { background: linear-gradient(135deg, var(--teal-700), #164e63); }
+
+.userText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.userName {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sidebar-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roleBadge {
+  font-size: 10px;
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  display: inline-block;
+  align-self: flex-start;
+  text-transform: capitalize;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge-admin  { color: var(--role-admin-fg);  background: var(--role-admin-bg); }
+.badge-editor { color: var(--role-editor-fg); background: var(--role-editor-bg); }
+.badge-author { color: var(--role-author-fg); background: var(--role-author-bg); }
+
+.logoutBtn {
+  color: var(--sidebar-fg-dim);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--ease-fast), background var(--ease-fast);
+  flex-shrink: 0;
+}
+
+.logoutBtn:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+/* =====================================================================
+   RESPONSIVE — off-canvas drawer below 1024px
+   ===================================================================== */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-drawer);
+    width: min(86vw, 320px);
+    min-width: 0;
+    transform: translateX(-100%);
+    transition: transform var(--ease-slow);
+    box-shadow: none;
+    /* Not focusable or hit-testable while closed */
+    visibility: hidden;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .closeBtn {
+    display: flex;
+  }
+
+  /* Roomier rows for touch */
+  .navItem {
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .catName { font-size: 14.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}

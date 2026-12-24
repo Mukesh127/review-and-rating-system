@@ -1,0 +1,149 @@
+.container {
+  width: 100%;
+}
+
+.dropzone {
+  border: 2px dashed var(--gray-300);
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--gray-50);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone:hover {
+  border-color: var(--primary-color);
+  background: var(--brand-50);
+}
+
+.dropzone.error {
+  border-color: var(--danger-color);
+  background: var(--color-danger-soft);
+}
+
+.icon {
+  color: var(--gray-400);
+  margin-bottom: 12px;
+}
+
+.dropzone:hover .icon {
+  color: var(--primary-color);
+}
+
+.text {
+  font-weight: 500;
+  color: var(--gray-800);
+  margin-bottom: 4px;
+}
+
+.subtext {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+.previewContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--gray-200);
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewImage {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+.removeBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.removeBtn:hover {
+  background: var(--danger-color);
+}
+
+.captionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.captionLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.asterisk {
+  color: var(--danger-color);
+}
+
+.captionInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.captionInput:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.inputError {
+  border-color: var(--danger-color);
+}
+
+.errorText {
+  color: var(--danger-color);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+/* min-height from the global touch-target rule overrides the 28px height,
+   which would render this 28x44. Grow both axes instead. */
+@media (pointer: coarse) {
+  .removeBtn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

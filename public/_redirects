@@ -1,0 +1,5 @@
+# SPA fallback: every path must serve index.html so client-side routes work.
+# Without this, hard-refreshing or opening a deep link such as
+# /articles/art-01 or /category/infocus returns a Netlify 404, because no
+# such file exists on disk — React Router resolves those paths in the browser.
+/*  /index.html  200

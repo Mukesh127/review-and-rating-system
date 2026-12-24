@@ -1,0 +1,715 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7); /* Deep dark overlay */
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.portal {
+  background: var(--gray-50);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.header {
+  background: var(--color-surface);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--gray-200);
+  z-index: 10;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03); /* Richer premium shadow */
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.backBtn {
+  background: var(--color-surface);
+  border: 1px solid var(--gray-200);
+  cursor: pointer;
+  color: var(--gray-500);
+  /* Explicit square. Sized only by padding it was 38x38, but the global
+     touch-target rule raises min-height to 44 on coarse pointers without
+     touching the width — so border-radius:50% drew a 38x44 oval. */
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ease-normal);
+  box-shadow: var(--shadow-xs);
+}
+
+.backBtn:hover {
+  background: var(--gray-50);
+  color: var(--gray-800);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blue-950);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.autosaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-success);
+  white-space: nowrap;
+}
+
+.btnLabel { white-space: nowrap; }
+
+.btnDraft {
+  background: var(--color-surface);
+  border: 1.5px solid var(--gray-200);
+  color: var(--gray-700);
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--ease-normal);
+}
+
+.btnDraft:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.btnPreview {
+  background: var(--blue-50);
+  border: 1.5px solid transparent;
+  color: var(--blue-700);
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--ease-normal);
+}
+
+.btnPreview:hover {
+  background: var(--blue-100);
+  color: var(--blue-800);
+}
+
+.btnPublish {
+  background: var(--gradient-btn);
+  border: none;
+  color: white;
+  padding: 10.5px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--ease-normal);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.btnPublish:hover {
+  background: var(--gradient-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+.progressContainer {
+  height: 4px;
+  background: var(--gray-100);
+  width: 100%;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success-mid), var(--color-success-fg)); /* sleek gradient progress */
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mainArea {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Modal Sidebar */
+.sidebar {
+  width: 260px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--gray-200);
+  overflow-y: auto;
+  padding: 24px 0;
+  box-shadow: inset -4px 0 10px rgba(0,0,0,0.01);
+}
+
+.navItem {
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: var(--gray-500);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--ease-fast);
+  border-right: 3px solid transparent;
+}
+
+.navItem:hover {
+  background: var(--gray-50);
+  color: var(--gray-900);
+}
+
+.navItem.active {
+  background: var(--gradient-card-blue);
+  color: var(--blue-700);
+  border-right: 3px solid var(--blue-600);
+  box-shadow: inset 0 2px 4px rgba(79, 70, 229, 0.05);
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.navItem.active .navIcon {
+  opacity: 1;
+}
+
+.completedIcon {
+  color: var(--success-mid);
+  opacity: 1 !important;
+}
+
+/* Content Area */
+.contentArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 32px;
+  background: var(--gray-50);
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+.sectionsWrapper {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 100px;
+}
+
+/* Section Cards */
+.sectionCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: box-shadow var(--ease-normal), border-color var(--ease-normal);
+}
+
+.sectionCard:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gray-300);
+}
+
+.sectionCard.activeSection {
+  border-color: var(--blue-300);
+  box-shadow: 0 4px 24px rgba(79, 70, 229, 0.1);
+}
+
+.sectionHeader {
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--gray-100);
+  background: var(--color-surface); /* Clean white */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-950);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.sectionBody {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Fields */
+.fieldRow {
+  display: flex;
+  gap: 20px;
+}
+
+.fieldRow > * {
+  flex: 1;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.labelHi {
+  color: var(--danger-dark);
+}
+
+.descText {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  font-weight: 400;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: var(--gray-900);
+  outline: none;
+  transition: all var(--ease-fast);
+  background: var(--gray-50);
+}
+
+.input:hover, .select:hover, .textarea:hover {
+  border-color: var(--gray-300);
+  background: var(--color-surface);
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--blue-500);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.inputHi, .textareaHi {
+  border-color: var(--danger-light);
+  background: var(--color-danger-soft);
+}
+
+.inputHi:focus, .textareaHi:focus {
+  border-color: var(--danger-mid);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.inputError {
+  border-color: var(--danger-mid) !important;
+  background: var(--color-danger-soft) !important;
+}
+
+.errorMsg {
+  color: var(--danger-mid);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: fadeIn 0.2s;
+}
+
+/* Dynamic Repeatable Items */
+.repeatableList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.repeatableItem {
+  padding: 20px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--ease-normal);
+}
+
+.repeatableItem:hover {
+  border-color: var(--gray-300);
+}
+
+.btnRemoveItem {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--gray-200);
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ease-fast);
+  box-shadow: var(--shadow-xs);
+}
+
+.btnRemoveItem:hover {
+  color: var(--danger-mid);
+  border-color: var(--danger-mid);
+  background: var(--danger-light);
+}
+
+.btnAddItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--gray-50);
+  border: 1.5px dashed var(--gray-300);
+  color: var(--gray-600);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease-normal);
+}
+
+.btnAddItem:hover {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.wordCount {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.wordCount.error {
+  color: var(--danger-mid);
+  font-weight: 700;
+}
+
+.wordCount.success {
+  color: var(--success-mid);
+}
+
+/* Global Word Count Bubble */
+.globalWordCount {
+  position: fixed;
+  bottom: 32px;
+  right: 40px;
+  z-index: 25;
+  background: var(--color-surface);
+  padding: 14px 24px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--blue-900);
+  border: 1.5px solid var(--gray-200);
+  z-index: 100;
+  animation: slideUp 0.3s ease-out;
+}
+
+.globalWordCount.error {
+  border-color: var(--danger-mid);
+  color: var(--danger-dark);
+  background: var(--color-danger-soft);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+}
+
+/* Preview Modal */
+.previewOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.previewHeader {
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-200);
+  background: var(--gray-50);
+}
+
+.previewBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.previewArticleTitle {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--gray-950);
+  line-height: 1.2;
+}
+
+.previewArticleSubtitle {
+  font-family: var(--font-hindi);
+  font-size: 1.4rem;
+  color: var(--gray-600);
+  margin-bottom: 32px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+
+/* The editor is already full-bleed; make it respect dvh + safe areas so
+   the mobile browser chrome and home indicator never clip the footer. */
+.portal {
+  height: 100dvh;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+@media (max-width: 1024px) {
+  /* .fieldRow is flex, not grid — the old grid-template-columns override here
+     silently did nothing, leaving Category/Quarter squeezed and clipped. */
+  .fieldRow {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .mainArea {
+    flex-direction: column;
+  }
+
+  /* Section nav becomes a horizontal, scrollable tab strip */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .navItem {
+    white-space: nowrap;
+    border-right: none;
+    border-bottom: 3px solid transparent;
+    min-height: 48px;
+    flex-shrink: 0;
+  }
+
+  .navItem.active {
+    border-right: none;
+    border-bottom: 3px solid var(--color-primary);
+    box-shadow: inset 0 -2px 4px rgba(53, 71, 220, 0.05);
+  }
+
+  /*
+    The header was 143px tall — three buttons wrapping onto their own row with
+    ragged heights (64/44/62px), eating 17% of the viewport before any field.
+    Header is now one compact line; the actions become a docked bottom bar,
+    which also puts the primary action within thumb reach.
+  */
+  .header {
+    padding: 10px var(--space-4);
+    gap: var(--space-3);
+    flex-wrap: nowrap;
+    min-height: 56px;
+  }
+
+  .headerLeft { gap: var(--space-3); min-width: 0; flex: 1; }
+
+  .title {
+    font-size: 1.02rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .backBtn { flex-shrink: 0; }
+
+  /* Timestamp is noise on a narrow header — the tick alone still confirms it */
+  .autosavedText { display: none; }
+
+  .headerActions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    gap: var(--space-2);
+    padding: 10px var(--space-4);
+    padding-bottom: calc(10px + var(--safe-bottom));
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -4px 16px rgba(19, 31, 54, 0.06);
+    z-index: 30;
+  }
+
+  .btnDraft,
+  .btnPreview,
+  .btnPublish {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  /* Submit is the primary action, so it takes the room */
+  .btnPublish { flex: 1; }
+  .btnDraft { flex-shrink: 0; }
+
+  /* Preview collapses to its icon — it has an aria-label */
+  .btnPreview { flex-shrink: 0; padding: 10px 14px; }
+  .btnPreview .btnLabel { display: none; }
+
+  /* Clear the docked bar */
+  .sectionsWrapper { padding-bottom: 96px; }
+
+  .contentArea { padding: var(--space-4); }
+
+  .sectionCard { border-radius: var(--radius-md); }
+  .sectionBody { padding: var(--space-4); }
+  .sectionHeader { padding: var(--space-3) var(--space-4); }
+
+  .repeatableItem { padding: var(--space-4); }
+
+  .previewOverlay { padding: 0; }
+}
+
+@media (max-width: 560px) {
+  /* Below this the three header buttons wrap to their own full-width row */
+  .headerActions {
+    width: 100%;
+    order: 3;
+  }
+
+  .headerActions > * { flex: 1; justify-content: center; }
+}
+
+/*
+  Word counter moves to the header on narrow screens. Anywhere along the bottom
+  it floats over whatever field happens to be scrolled there — and the header's
+  right side is free now that the actions dock to the bottom bar.
+*/
+@media (max-width: 768px) {
+  .globalWordCount {
+    top: 12px;
+    right: var(--space-4);
+    bottom: auto;
+    left: auto;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    gap: 5px;
+    box-shadow: none;
+    background: var(--neutral-100);
+    border: 1px solid var(--color-border);
+    z-index: 31;
+  }
+
+  /* "Total Words:" is redundant next to "55 / 2500" — dropping it keeps the
+     pill narrow enough that the title still has room. */
+  .wordCountLabel { display: none; }
+
+  /* Reserve room so a long title never runs under the counter */
+  .headerLeft { padding-right: 88px; }
+}
+
+/* Circular controls must grow on BOTH axes for touch, or they turn oval */
+@media (pointer: coarse) {
+  .backBtn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

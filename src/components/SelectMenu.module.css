@@ -1,0 +1,238 @@
+/* ===================== TRIGGER ===================== */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--neutral-700);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ease-fast), box-shadow var(--ease-fast), background var(--ease-fast);
+}
+
+.trigger:hover {
+  border-color: var(--neutral-400);
+}
+
+.trigger[aria-expanded='true'] {
+  border-color: var(--brand-400);
+  box-shadow: 0 0 0 3px rgba(111, 136, 251, 0.2);
+}
+
+.triggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.chevron {
+  color: var(--color-subtle-fg);
+  flex-shrink: 0;
+  transition: transform var(--ease-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ---- sidebar variant ----
+   Drives off the --sidebar-* tokens so it flips with the theme along with
+   the column it sits in, instead of assuming a dark surface. */
+.dark {
+  background: var(--sidebar-hover);
+  border-color: var(--sidebar-border);
+  color: var(--sidebar-fg-strong);
+  font-weight: 600;
+}
+
+.dark:hover {
+  background: var(--sidebar-border);
+  border-color: var(--sidebar-fg-dim);
+}
+
+.dark[aria-expanded='true'] {
+  border-color: var(--brand-400);
+  box-shadow: 0 0 0 3px rgba(111, 136, 251, 0.28);
+}
+
+.dark .chevron {
+  color: var(--sidebar-label);
+}
+
+/* ===================== LIST (shared) ===================== */
+.list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  z-index: var(--z-modal);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---- desktop / tablet: popover anchored to the trigger ---- */
+.listPopover {
+  position: fixed;
+  max-width: min(340px, calc(100vw - 24px));
+  border-radius: var(--radius-md);
+  animation: popIn 160ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.listPopover .options {
+  max-height: min(280px, 50vh);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- phone: bottom sheet ---- */
+.listSheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 72dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  padding-bottom: var(--safe-bottom);
+  animation: sheetUp 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.listSheet::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--neutral-300);
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+
+.listSheet .options {
+  padding: 8px 12px 16px;
+  gap: 4px;
+}
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sheetHeader {
+  padding: 12px 20px 12px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.sheetTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ===================== SCRIM =====================
+   Present in both modes. Invisible on desktop, but it must still be there:
+   it is what absorbs the click that dismisses the menu, so that click cannot
+   land on the card behind and trigger a navigation. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: var(--z-scrim);
+}
+
+/* Phone: the same layer, now doing visible work */
+.scrimSheet {
+  background: rgba(10, 20, 36, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: fadeScrim 180ms ease-out both;
+}
+
+@keyframes fadeScrim {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===================== OPTIONS ===================== */
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  min-height: 40px;
+  border-radius: var(--radius-xs);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--neutral-700);
+  cursor: pointer;
+  transition: background var(--ease-fast), color var(--ease-fast);
+}
+
+.optionActive {
+  background: var(--neutral-100);
+  color: var(--color-foreground);
+}
+
+.optionSelected {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.optionSelected.optionActive {
+  background: var(--color-primary-soft);
+}
+
+.optionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionCheck {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Roomier rows on touch */
+@media (max-width: 640px) {
+  .option {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listPopover,
+  .listSheet,
+  .scrimSheet { animation: none; }
+  .chevron { transition: none; }
+}

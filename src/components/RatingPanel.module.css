@@ -1,0 +1,742 @@
+/* ===================== CARD ===================== */
+.panelCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--gray-100);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient accent top line */
+.panelCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-500), var(--purple-mid));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+/* Inner padding (below the accent line) */
+.panelCard > * { padding-left: 22px; padding-right: 22px; }
+.panelCard > *:first-child { padding-top: 22px; }
+
+/* ===================== HEADER ===================== */
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-100);
+  margin-bottom: 18px;
+}
+
+.panelTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 2px;
+}
+
+.panelSubHi {
+  font-family: var(--font-hindi);
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.statusBadge { flex-shrink: 0; }
+
+.badgeReviewed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--success-light);
+  color: var(--success-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.badgePending {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gray-100);
+  color: var(--gray-500);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* ===================== AVERAGE SECTION ===================== */
+.averageSection {
+  background: linear-gradient(135deg, var(--brand-50) 0%, var(--brand-100) 100%);
+  border-radius: var(--radius-md);
+  padding: 16px 18px !important;
+  margin: 0 22px 20px;
+}
+
+.avgTopRow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-600);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.avgCount {
+  font-size: 11px;
+  color: var(--blue-400);
+  font-weight: 600;
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.bigAvgWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.bigAvgNum {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--blue-700);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.bigAvgMax {
+  font-size: 17px;
+  color: var(--blue-300);
+  font-weight: 600;
+}
+
+/* R / C / I breakdown bars */
+.avgBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bdItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bdLabel {
+  font-size: 11.5px;
+  color: var(--blue-700);
+  font-weight: 600;
+  width: 62px;
+  flex-shrink: 0;
+}
+
+.bdBar {
+  flex: 1;
+  height: 5px;
+  background: rgba(99, 102, 241, 0.15);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bdBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-400), var(--blue-600));
+  border-radius: var(--radius-full);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bdVal {
+  font-size: 12px;
+  color: var(--blue-800);
+  font-weight: 700;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.noRatings {
+  font-size: 13px;
+  color: var(--blue-400);
+  font-style: italic;
+  padding: 6px 0;
+  text-align: center;
+}
+
+/* ===================== YOUR RATINGS SECTION ===================== */
+.yourRatingsSection {
+  padding-bottom: 20px;
+}
+
+.sectionLabel {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gray-400);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* ===================== OVERALL ROW ===================== */
+.overallRow {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.overallLabel {
+  font-size: 13px;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.overallVal {
+  font-size: 20px;
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.scoreZero    { color: var(--gray-300); }
+.scoreDanger  { color: var(--danger-mid); }
+.scoreWarning { color: var(--warning-mid); }
+.scoreSuccess { color: var(--success-mid); }
+.scoreExcellent { color: var(--blue-600); }
+
+/* ===================== COMMENT ===================== */
+.commentBlock {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.commentLabels {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.labelEn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.labelHi {
+  font-family: var(--font-hindi);
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.textarea {
+  width: 100%;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 13.5px;
+  resize: vertical;
+  color: var(--gray-800);
+  background: var(--gray-50);
+  transition: border-color var(--ease-normal), box-shadow var(--ease-normal), background var(--ease-normal);
+  line-height: 1.55;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--blue-400);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.charCount {
+  font-size: 11.5px;
+  color: var(--gray-300);
+  text-align: right;
+}
+
+/* ===================== SUBMIT ===================== */
+.submitBlock {
+  margin-top: 18px;
+}
+
+.submitBtn {
+  width: 100%;
+  height: 48px;
+  background: var(--gradient-btn);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--ease-normal);
+  letter-spacing: 0.02em;
+}
+
+.submitBtn:not(:disabled):hover {
+  background: var(--gradient-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
+}
+
+.submitBtn:disabled {
+  background: var(--gray-100);
+  color: var(--gray-300);
+  cursor: not-allowed;
+}
+
+.disableHint {
+  font-size: 12px;
+  color: var(--warning-dark);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ===================== SUCCESS BANNER ===================== */
+.successBanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--success-light);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--success-dark);
+  font-size: 13.5px;
+  font-weight: 600;
+  transform: translateY(-100%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+.showBanner { transform: translateY(0); }
+
+/* ===================== REVISION ===================== */
+
+/* Author warning banner */
+.revisionBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--saffron-50) 0%, var(--saffron-100) 100%);
+  border: 1px solid var(--saffron-300);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 0 22px 18px;
+}
+
+.revisionBannerIcon {
+  color: var(--warning-mid);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.revisionBannerText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.revisionBannerTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warning-dark);
+}
+
+.revisionBannerSub {
+  font-size: 12px;
+  color: var(--saffron-800);
+  line-height: 1.5;
+}
+
+.revisionEditBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--warning-mid);
+  color: white;
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.revisionEditBtn:hover {
+  background: var(--warning-dark);
+  transform: translateY(-1px);
+}
+
+/* Author revision note */
+.revisionNote {
+  font-size: 12.5px;
+  color: var(--saffron-800);
+  line-height: 1.5;
+  font-style: italic;
+  background: rgba(0,0,0,0.04);
+  border-left: 2px solid var(--saffron-400);
+  padding: 4px 8px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: 2px;
+}
+
+.revisionDate {
+  font-size: 11px;
+  color: var(--saffron-800);
+  margin-top: 2px;
+}
+
+/* Editor/Admin: already-flagged notice */
+.revisionNoticeBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--saffron-50);
+  border: 1px solid var(--saffron-200);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin: 0 22px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--saffron-800);
+}
+
+.revisionNoticeText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.revisionNotePreview {
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--saffron-800);
+  line-height: 1.4;
+}
+
+/* Status badge: revision */
+.badgeRevision {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--saffron-100);
+  color: var(--warning-dark);
+  border: 1px solid var(--saffron-300);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Request revision block */
+.requestRevisionBlock {
+  padding: 0 22px 18px;
+}
+
+.requestRevisionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--saffron-800);
+  border: 1.5px solid var(--saffron-200);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  width: 100%;
+  justify-content: center;
+}
+
+.requestRevisionBtn:hover {
+  background: var(--saffron-50);
+  border-color: var(--saffron-400);
+  color: var(--saffron-800);
+}
+
+/* Inline revision form */
+.revisionForm {
+  border: 1.5px solid var(--saffron-200);
+  border-radius: var(--radius-md);
+  background: var(--saffron-50);
+  overflow: hidden;
+}
+
+.revisionFormHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--saffron-200);
+}
+
+.revisionFormTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--saffron-800);
+}
+
+.revisionFormClose {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--saffron-800);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--ease-fast);
+}
+
+.revisionFormClose:hover { background: var(--saffron-200); }
+
+.revisionTextarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--gray-800);
+  resize: none;
+  outline: none;
+  line-height: 1.55;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.revisionTextarea::placeholder { color: var(--saffron-800); opacity: 0.6; }
+
+.revisionFormFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--saffron-200);
+}
+
+.revisionCharCount {
+  font-size: 11px;
+  color: var(--saffron-800);
+  opacity: 0.7;
+}
+
+.revisionFormActions {
+  display: flex;
+  gap: 8px;
+}
+
+.revisionCancelBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--saffron-800);
+  background: var(--color-surface);
+  border: 1.5px solid var(--saffron-200);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+}
+
+.revisionCancelBtn:hover { background: var(--saffron-100); }
+
+.revisionSendBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--saffron-500);
+  color: white;
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  box-shadow: 0 2px 6px rgba(249,115,22,0.3);
+}
+
+.revisionSendBtn:hover {
+  background: var(--saffron-600);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(249,115,22,0.35);
+}
+
+/* ===================== COMMENTS THREAD ===================== */
+.commentsThread {
+  padding: 20px 22px 22px;
+  border-top: 1px solid var(--gray-100);
+  margin-top: 0;
+}
+
+.threadHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.threadHr {
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--gray-100);
+}
+
+.threadTitle {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gray-400);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.commentList { display: flex; flex-direction: column; gap: 0; }
+
+.commentItem { display: flex; flex-direction: column; }
+
+.commentHr {
+  border: none;
+  border-top: 1px solid var(--gray-50);
+  margin: 14px 0;
+}
+
+.commentRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.commentAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--blue-100);
+  color: var(--blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.commentBody { flex: 1; min-width: 0; }
+
+.commentMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.commentAuthor {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.commentDate {
+  font-size: 11.5px;
+  color: var(--gray-400);
+}
+
+.commentText {
+  font-size: 13.5px;
+  color: var(--gray-600);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 900px) {
+  .panelCard {
+    position: static;   /* drops any sticky offset when it stacks under the article */
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .panelCard {
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+
+  .panelHeader {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .avgTopRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .avgBreakdown { width: 100%; }
+
+  /* Primary actions go full width for thumb reach */
+  .submitBtn,
+  .requestRevisionBtn,
+  .revisionEditBtn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .revisionFormActions {
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  .revisionSendBtn,
+  .revisionCancelBtn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .commentItem { gap: var(--space-2); }
+
+  .textarea,
+  .revisionTextarea {
+    font-size: 16px;   /* stops iOS zooming on focus */
+  }
+}

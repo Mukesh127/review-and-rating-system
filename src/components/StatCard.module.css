@@ -1,0 +1,221 @@
+/* ===================== BASE CARD =====================
+   Clean white surface + a coloured icon chip and a hairline top accent.
+   Replaces the old pastel gradient tiles, which read as dated and made
+   the value text sit at low contrast on a tinted ground.               */
+.card {
+  border-radius: var(--radius-lg);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--ease-normal), box-shadow var(--ease-normal), border-color var(--ease-normal);
+  animation: cardIn 460ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  min-width: 0;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hairline accent along the top edge, tinted per theme */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent-line, var(--brand-500));
+  opacity: 0.9;
+}
+
+/* Very soft tint bleeding from the top-right.
+   A radial-gradient, not a solid circle — a solid one reads as a hard
+   quarter-disc artifact rather than a glow. */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle closest-side, var(--accent-glow, transparent) 0%, transparent 100%);
+  pointer-events: none;
+  transition: transform var(--ease-slow);
+}
+
+/* ===================== CLICKABLE STATE ===================== */
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-border, var(--color-border-strong));
+}
+
+.clickable:active {
+  transform: translateY(-1px);
+  transition-duration: 90ms;
+}
+
+.clickable:hover::after { transform: scale(1.15); }
+
+/* ===================== COLOR THEMES =====================
+   Each theme only sets its accent tokens; layout stays identical. */
+.blue {
+  --accent-line:  var(--brand-500);
+  --accent-glow:  rgba(76, 99, 240, 0.08);
+  --accent-border: var(--brand-300);
+}
+.blue .iconWrapper { background: var(--brand-600); }
+.blue .value       { color: var(--brand-800); }
+.blue .arrowIcon   { color: var(--brand-600); background: var(--brand-50); }
+
+.purple {
+  --accent-line:  var(--violet-500);
+  --accent-glow:  rgba(139, 92, 246, 0.08);
+  --accent-border: var(--violet-300);
+}
+.purple .iconWrapper { background: var(--violet-600); }
+.purple .value       { color: var(--violet-700); }
+.purple .arrowIcon   { color: var(--violet-600); background: var(--violet-100); }
+
+.green {
+  --accent-line:  var(--color-success-mid);
+  --accent-glow:  rgba(16, 185, 129, 0.09);
+  --accent-border: var(--color-success-mid);
+}
+.green .iconWrapper { background: var(--color-success); }
+.green .value       { color: var(--color-success-fg); }
+.green .arrowIcon   { color: var(--color-success); background: var(--color-success-soft); }
+
+.amber {
+  --accent-line:  var(--color-warning-mid);
+  --accent-glow:  rgba(245, 158, 11, 0.10);
+  --accent-border: var(--color-warning-mid);
+}
+.amber .iconWrapper { background: var(--color-warning); }
+.amber .value       { color: var(--color-warning-fg); }
+.amber .arrowIcon   { color: var(--color-warning); background: var(--color-warning-soft); }
+
+.orange {
+  --accent-line:  var(--saffron-500);
+  --accent-glow:  rgba(249, 125, 22, 0.10);
+  --accent-border: var(--saffron-300);
+}
+.orange .iconWrapper { background: var(--saffron-600); }
+.orange .value       { color: var(--saffron-700); }
+.orange .arrowIcon   { color: var(--saffron-600); background: var(--saffron-50); }
+
+.teal {
+  --accent-line:  var(--teal-500);
+  --accent-glow:  rgba(6, 182, 212, 0.10);
+  --accent-border: var(--teal-300);
+}
+.teal .iconWrapper { background: var(--teal-600); }
+.teal .value       { color: var(--teal-700); }
+.teal .arrowIcon   { color: var(--teal-600); background: var(--teal-50); }
+
+/* ===================== TOP ROW ===================== */
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.iconWrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  transition: transform var(--ease-normal);
+  box-shadow: 0 4px 10px rgba(19, 31, 54, 0.14);
+}
+
+.clickable:hover .iconWrapper {
+  transform: scale(1.06);
+}
+
+.arrowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--ease-fast), transform var(--ease-fast);
+  flex-shrink: 0;
+}
+
+.clickable:hover .arrowIcon,
+.clickable:focus-visible .arrowIcon {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Touch devices have no hover — keep the affordance permanently visible */
+@media (pointer: coarse) {
+  .arrowIcon { opacity: 0.55; transform: none; }
+}
+
+/* ===================== VALUE & LABEL ===================== */
+.valueRow {
+  margin-bottom: 5px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.4vw, 33px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  /* Long labels (e.g. "Top Rated Category") wrap instead of overflowing */
+  overflow-wrap: anywhere;
+}
+
+/* Word values (a category name, "N/A") don't want numeric display size —
+   at 33px they dominate the grid and crowd their own card. */
+.textValue {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  padding-top: 2px;
+}
+
+.title {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .card { padding: 15px 16px 17px; }
+  .iconWrapper { width: 38px; height: 38px; }
+  .topRow { margin-bottom: 12px; }
+  .value { font-size: clamp(22px, 6vw, 27px); }
+  .title { font-size: 12px; }
+}

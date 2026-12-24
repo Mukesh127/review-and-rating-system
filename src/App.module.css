@@ -1,0 +1,32 @@
+/* ===================== APP SHELL ===================== */
+.shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-background);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0; /* lets flex children shrink instead of forcing horizontal scroll */
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  /* Clears the iOS home indicator so the last row is never trapped under it */
+  padding-bottom: var(--safe-bottom);
+  overscroll-behavior-y: contain;
+}
+
+/* Auth screen has no chrome */
+.authShell {
+  min-height: 100dvh;
+}

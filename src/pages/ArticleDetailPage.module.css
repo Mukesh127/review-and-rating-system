@@ -1,0 +1,207 @@
+/* ===================== PAGE ===================== */
+.pageContainer {
+  padding: 28px 32px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.notFound {
+  padding: 80px 40px;
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 15px;
+}
+
+/* ===================== TWO-COLUMN SPLIT ===================== */
+.gridSplit {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .gridSplit { grid-template-columns: 1fr; }
+  /* Reader stays first: an editor reads the article, then rates it.
+     (The panel used to be hoisted with order:-1, which put the rating
+     form above the text it is meant to assess.) */
+  .stickyWrapper { position: static; }
+}
+
+/* ===================== READER COLUMN ===================== */
+.readerColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Back button */
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gray-400);
+  margin-bottom: 20px;
+  padding: 6px 10px 6px 6px;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.backBtn:hover {
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+/* Meta row */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.metaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  font-size: 12px;
+  border-radius: var(--radius-full);
+  padding: 4px 11px;
+  font-weight: 600;
+  border: 1px solid var(--gray-200);
+}
+
+/* Language toggle area */
+.langToggleWrapper {
+  margin-bottom: 22px;
+}
+
+/* Article content fade transition */
+.articleContent {
+  transition: opacity 150ms ease;
+  opacity: 1;
+}
+
+.faded { opacity: 0; }
+
+/* Article typography */
+.titleEn {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--gray-900);
+  font-weight: 700;
+  line-height: 1.32;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+}
+
+.titleHi {
+  font-family: var(--font-hindi);
+  font-size: 26px;
+  color: var(--gray-900);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Article body — treat like a reading surface */
+.bodyEn {
+  padding: 24px 28px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.bodyEn p {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  color: var(--gray-700);
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+
+.bodyEn p:last-child { margin-bottom: 0; }
+
+.bodyHi {
+  padding: 24px 28px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.bodyHi p {
+  font-family: var(--font-hindi);
+  font-size: 17px;
+  color: var(--gray-700);
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.bodyHi p:last-child { margin-bottom: 0; }
+
+/* ===================== PANEL COLUMN ===================== */
+.panelColumn {
+  position: relative;
+}
+
+.stickyWrapper {
+  position: sticky;
+  top: 76px;
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+.pageContainer {
+  padding: var(--space-6) var(--page-gutter) var(--space-12);
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  /* Sticky only helps when the panel sits beside the article */
+  .stickyWrapper {
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageContainer { padding: var(--space-4) var(--page-gutter) var(--space-10); }
+
+  .gridSplit { gap: var(--space-4); }
+
+  .articleContent {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /*
+    Hidden on phones: the header already carries a back arrow, and two
+    stacked back controls read as a mistake. The header one is also the
+    better of the two — it returns you where you actually came from, whereas
+    this always points at the article's category even if you arrived from
+    My Articles or the dashboard. Kept on wider screens, where it sits well
+    clear of the breadcrumb and reads as a parent link rather than "back".
+  */
+  .backBtn { display: none; }
+
+  /* Long-form measure: keep lines readable, slightly larger on small screens */
+  .bodyEn,
+  .bodyHi {
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+}

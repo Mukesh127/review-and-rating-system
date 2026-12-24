@@ -1,0 +1,735 @@
+/* =============================================================================
+   INFORMATICS REVIEW PORTAL — DESIGN SYSTEM
+   Style:  Modern Civic / Data-Dense Dashboard
+   Colours: Deep ink navy surfaces + confident azure primary + fresh teal accent,
+            with a saffron highlight reserved for "needs attention" states.
+   Breakpoints: 480 (sm) / 768 (md) / 1024 (lg) / 1280 (xl) / 1440 (2xl)
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------
+     1. RAW COLOUR RAMPS
+     --------------------------------------------------------------------- */
+
+  /* Brand — azure/indigo. Confident and institutional without being flat navy. */
+  --brand-50:  #eef3ff;
+  --brand-100: #dee7ff;
+  --brand-200: #c2d1ff;
+  --brand-300: #9bb1ff;
+  --brand-400: #6f88fb;
+  --brand-500: #4c63f0;
+  --brand-600: #3547dc;   /* primary action */
+  --brand-700: #2a37b4;
+  --brand-800: #26318f;
+  --brand-900: #242f71;
+  --brand-950: #171d45;
+
+  /* Accent — teal. Used for positive data, highlights, secondary charts. */
+  --teal-50:  #ecfeff;
+  --teal-100: #cffafe;
+  --teal-200: #a5f3fc;
+  --teal-300: #67e8f9;
+  --teal-400: #22d3ee;
+  --teal-500: #06b6d4;
+  --teal-600: #0891b2;
+  --teal-700: #0e7490;
+
+  /* Saffron — reserved for pending / attention. Nods to the publication's identity. */
+  --saffron-50:  #fff8ed;
+  --saffron-100: #ffefd5;
+  --saffron-200: #fedbaa;
+  --saffron-300: #fdc074;
+  --saffron-400: #fb9a3c;
+  --saffron-500: #f97d16;
+  --saffron-600: #ea630c;
+  --saffron-700: #c24a0c;
+  /* Text-safe steps: 700 only clears 4.5:1 on white, not on the 100 tint. */
+  --saffron-800: #9a3d0a;   /* 6.1:1 on saffron-100, 6.9:1 on white */
+  --saffron-900: #7c3208;   /* 8.0:1 on saffron-100 */
+
+  /* Violet — role/category differentiation only. */
+  --violet-100: #ede9fe;
+  --violet-200: #ddd6fe;
+  --violet-300: #c4b5fd;
+  --violet-400: #a78bfa;
+  --violet-500: #8b5cf6;
+  --violet-600: #7c3aed;
+  --violet-700: #6d28d9;
+
+  /* Neutrals — cool slate with a faint blue cast so it sits with the brand. */
+  --neutral-0:   #ffffff;
+  --neutral-25:  #fcfdff;
+  --neutral-50:  #f6f8fc;
+  --neutral-100: #eef2f8;
+  --neutral-200: #e2e8f2;
+  --neutral-300: #cdd7e5;
+  --neutral-400: #98a5b8;
+  --neutral-500: #6b7a90;
+  --neutral-600: #4e5d73;
+  --neutral-700: #37455c;
+  --neutral-800: #22304a;
+  --neutral-900: #131f36;
+  --neutral-950: #0a1424;
+
+  /* ---------------------------------------------------------------------
+     2. SEMANTIC TOKENS  (prefer these in new code)
+     --------------------------------------------------------------------- */
+  --color-primary:        var(--brand-600);
+  --color-primary-hover:  var(--brand-700);
+  --color-primary-soft:   var(--brand-50);
+  --color-on-primary:     #ffffff;
+
+  --color-accent:         var(--teal-600);
+  --color-accent-soft:    var(--teal-50);
+
+  --color-background:     var(--neutral-50);
+  --color-surface:        var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-sunken: var(--neutral-100);
+  /* Frosted surfaces (sticky topbar, login card) — must be themed, or they
+     stay white in dark mode and their text drops to ~1.2:1. */
+  --color-surface-glass:  rgba(255, 255, 255, 0.86);
+  --color-surface-glass-solid: rgba(255, 255, 255, 0.97);
+
+  --color-foreground:     var(--neutral-900);
+  /* Deliberately darker than neutral-500: at #6b7a90 secondary text measured
+     4.36:1 on white and 4.1:1 on the table-header tint — both under AA. */
+  --color-muted-fg:       #5f6f87;
+  --color-subtle-fg:      #64748b;
+
+  --color-border:         var(--neutral-200);
+  --color-border-strong:  var(--neutral-300);
+  --color-ring:           var(--brand-500);
+
+  --color-success:      #059669;
+  --color-success-mid:  #10b981;
+  --color-success-soft: #e7f8f1;
+  --color-success-fg:   #04684a;
+
+  --color-warning:      #d97706;
+  --color-warning-mid:  #f59e0b;
+  --color-warning-soft: #fff5e5;
+  --color-warning-fg:   #96540b;
+
+  --color-danger:       #dc2626;
+  --color-danger-mid:   #ef4444;
+  --color-danger-soft:  #fdecec;
+  --color-danger-fg:    #a51b1b;
+  /* Stays saturated in both themes: it backs white text (notification badge),
+     and the lightened dark-mode red would only reach 2.8:1 behind white. */
+  --color-danger-solid: #dc2626;
+
+  /* Same idea for the avatar chips in the mobile review matrix: white
+     initials need a fill dark enough in either theme (5.5:1 / 4.9:1 / 6.8:1). */
+  --color-success-solid: #047857;
+  --color-saffron-solid: #c24a0c;
+  --color-primary-solid: #3547dc;
+
+  --color-info:         #0284c7;
+  --color-info-soft:    #e6f4fd;
+
+  /* ---- Sidebar ------------------------------------------------------
+     Follows the theme like everything else. In light mode it is a white
+     column separated from the page tint by a border; the dark values live
+     in the [data-theme="dark"] block. */
+  --sidebar-bg:         var(--neutral-0);
+  --sidebar-fg:         #4e5d73;   /* 7.0:1 on white */
+  --sidebar-fg-strong:  var(--neutral-900);
+  --sidebar-fg-dim:     #5f6f87;   /* 5.1:1 on white */
+  --sidebar-border:     var(--neutral-200);
+  --sidebar-hover:      var(--neutral-100);
+  --sidebar-active:     var(--brand-50);
+  --sidebar-label:      #5f6f87;
+  --sidebar-accent:     var(--color-primary);
+  --sidebar-user-bg:    var(--neutral-50);
+  --sidebar-brand:      linear-gradient(96deg, #171d45 0%, #3547dc 100%);
+  --sidebar-badge-bg:   var(--saffron-50);
+  --sidebar-badge-fg:   var(--saffron-800);
+  --sidebar-badge-bd:   var(--saffron-200);
+
+  /* Role pills — tinted fills that have to work on whichever sidebar
+     surface is current, so they are tokens rather than translucent overlays */
+  --role-admin-bg:  var(--violet-100);
+  --role-admin-fg:  #5b21b6;
+  --role-editor-bg: var(--brand-50);
+  --role-editor-fg: var(--brand-700);
+  --role-author-bg: var(--teal-50);
+  --role-author-fg: var(--teal-700);
+
+  /* ---------------------------------------------------------------------
+     3. LEGACY ALIASES — existing modules reference these names.
+        Remapped to the new palette so the whole app re-skins at once.
+     --------------------------------------------------------------------- */
+  --blue-950: var(--brand-950);
+  --blue-900: var(--brand-900);
+  --blue-800: var(--brand-800);
+  --blue-700: var(--brand-700);
+  --blue-600: var(--brand-600);
+  --blue-500: var(--brand-500);
+  --blue-400: var(--brand-400);
+  --blue-300: var(--brand-300);
+  --blue-200: var(--brand-200);
+  --blue-100: var(--brand-100);
+  --blue-50:  var(--brand-50);
+
+  --gray-950: var(--neutral-950);
+  --gray-900: var(--neutral-900);
+  --gray-800: var(--neutral-800);
+  --gray-700: var(--neutral-700);
+  --gray-600: var(--neutral-600);
+  --gray-500: var(--neutral-500);
+  --gray-400: var(--neutral-400);
+  --gray-300: var(--neutral-300);
+  --gray-200: var(--neutral-200);
+  --gray-100: var(--neutral-100);
+  --gray-50:  var(--neutral-50);
+
+  --success-dark:  var(--color-success-fg);
+  --success-mid:   var(--color-success-mid);
+  --success-light: var(--color-success-soft);
+  --warning-dark:  var(--color-warning-fg);
+  --warning-mid:   var(--color-warning-mid);
+  --warning-light: var(--color-warning-soft);
+  --danger-dark:   var(--color-danger-fg);
+  --danger-mid:    var(--color-danger-mid);
+  --danger-light:  var(--color-danger-soft);
+  --purple-mid:    var(--violet-500);
+  --purple-light:  var(--violet-100);
+
+  /* ---------------------------------------------------------------------
+     4. GRADIENTS — softer, less muddy than the old flat navy washes
+     --------------------------------------------------------------------- */
+  --gradient-sidebar:   linear-gradient(178deg, #ffffff 0%, #fcfdff 55%, #f9fbfe 100%);
+  --gradient-header:    linear-gradient(120deg, #171d45 0%, #2a37b4 55%, #3547dc 100%);
+  --gradient-card-blue: linear-gradient(145deg, #f4f7ff 0%, #e7edff 100%);
+  --gradient-btn:       linear-gradient(135deg, #4358e8 0%, #3547dc 55%, #2a37b4 100%);
+  --gradient-btn-hover: linear-gradient(135deg, #3547dc 0%, #2a37b4 55%, #26318f 100%);
+  --gradient-accent:    linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --gradient-mesh:      radial-gradient(1100px 520px at 8% -12%, rgba(53, 71, 220, 0.16), transparent 60%),
+                        radial-gradient(900px 480px at 96% 0%, rgba(6, 182, 212, 0.13), transparent 58%),
+                        radial-gradient(760px 520px at 50% 116%, rgba(124, 58, 237, 0.10), transparent 62%);
+
+  /* ---------------------------------------------------------------------
+     5. SPACING — 4pt rhythm
+     --------------------------------------------------------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Page gutter — scales with viewport so mobile never feels cramped or edge-to-edge */
+  --page-gutter: clamp(16px, 4vw, 32px);
+  --page-max:    1560px;
+
+  /* ---------------------------------------------------------------------
+     6. RADII — softer and larger; the single biggest "modern" cue
+     --------------------------------------------------------------------- */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   14px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------------
+     7. ELEVATION — navy-tinted rather than pure black. Reads far more premium.
+     --------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(19, 31, 54, 0.05);
+  --shadow-sm: 0 1px 2px rgba(19, 31, 54, 0.05), 0 2px 8px rgba(19, 31, 54, 0.05);
+  --shadow-md: 0 2px 4px rgba(19, 31, 54, 0.04), 0 8px 20px rgba(19, 31, 54, 0.07);
+  --shadow-lg: 0 4px 8px rgba(19, 31, 54, 0.05), 0 16px 36px rgba(19, 31, 54, 0.10);
+  --shadow-xl: 0 8px 16px rgba(19, 31, 54, 0.06), 0 28px 60px rgba(19, 31, 54, 0.14);
+  --shadow-primary: 0 4px 14px rgba(53, 71, 220, 0.28);
+  --shadow-inset-t:  inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* ---------------------------------------------------------------------
+     8. TYPOGRAPHY
+        Plus Jakarta Sans (display) + Inter (body) — modern, high legibility,
+        strong numerals for a data-dense portal.
+     --------------------------------------------------------------------- */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hindi:   'Noto Sans Devanagari', 'Inter', sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* Fluid type scale — 16px body floor on mobile (prevents iOS auto-zoom) */
+  --text-xs:   12px;
+  --text-sm:   13.5px;
+  --text-base: 15px;
+  --text-md:   16px;
+  --text-lg:   18px;
+  --text-xl:   clamp(20px, 1.4vw, 23px);
+  --text-2xl:  clamp(24px, 2vw, 29px);
+  --text-3xl:  clamp(28px, 3vw, 38px);
+
+  --leading-tight:  1.22;
+  --leading-snug:   1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight: -0.02em;
+  --tracking-label:  0.08em;
+
+  /* ---------------------------------------------------------------------
+     9. MOTION — 150-300ms, ease-out entering / ease-in exiting
+     --------------------------------------------------------------------- */
+  --ease-fast:   150ms cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-normal: 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-slow:   320ms cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: 420ms cubic-bezier(0.34, 1.4, 0.5, 1);
+
+  /* --------------------------------------------------------------------
+     10. LAYERING — one scale, no ad-hoc z-index
+     -------------------------------------------------------------------- */
+  --z-base:     0;
+  --z-sticky:   20;
+  --z-topbar:   40;
+  --z-drawer:   60;
+  --z-scrim:    55;
+  --z-modal:    80;
+  --z-toast:    100;
+
+  /* --------------------------------------------------------------------
+     11. SHELL METRICS + SAFE AREAS
+     -------------------------------------------------------------------- */
+  --sidebar-w:  268px;
+  --topbar-h:   64px;
+
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left, 0px);
+  --safe-right:  env(safe-area-inset-right, 0px);
+}
+
+/* =============================================================================
+   DARK THEME
+   -----------------------------------------------------------------------------
+   A single `[data-theme="dark"]` block — no duplicated `prefers-color-scheme`
+   copy — because the theme script in index.html always resolves "system" to an
+   explicit attribute on <html> before first paint.
+
+   The heavy lifting is done by INVERTING the neutral and brand ramps rather
+   than restyling components. ~700 existing `var(--gray-*)` / `var(--blue-*)`
+   references then flip on their own: `color: var(--gray-900)` becomes light
+   text, `background: var(--gray-50)` becomes a dark surface, and so on.
+   ============================================================================= */
+:root[data-theme='dark'] {
+  /* ---- neutral ramp, inverted -------------------------------------- */
+  --neutral-0:   #0c1425;   /* "white" surfaces become the base dark */
+  --neutral-25:  #101829;
+  --neutral-50:  #141d30;
+  --neutral-100: #1a2438;
+  --neutral-200: #253048;
+  --neutral-300: #33415e;
+  --neutral-400: #6f809e;
+  --neutral-500: #8595b3;
+  --neutral-600: #a3b1cb;
+  --neutral-700: #c2ccdf;
+  --neutral-800: #dbe3f0;
+  --neutral-900: #e8eefb;
+  --neutral-950: #f4f7fd;
+
+  /* ---- brand ramp, re-weighted for a dark ground -------------------
+     The low end becomes dark tints (they back badges and pills); the high
+     end becomes light (it is used as text on those tints). */
+  --brand-50:  #18213f;
+  --brand-100: #1e2a4f;
+  --brand-200: #263565;
+  --brand-300: #9db1ff;
+  --brand-400: #8299ff;
+  --brand-500: #7d95ff;
+  --brand-600: #6f88fb;
+  --brand-700: #9db1ff;
+  --brand-800: #b3c3ff;
+  --brand-900: #c8d4ff;
+  --brand-950: #dde5ff;
+
+  --teal-50:  #10303a;
+  --teal-100: #12414f;
+  --teal-700: #67e8f9;
+
+  --violet-100: #241b45;
+  --violet-200: #2f2359;
+  --violet-600: #a78bfa;
+  --violet-700: #c4b5fd;
+
+  --saffron-50:  #33210f;
+  --saffron-100: #422a12;
+  --saffron-200: #5a3a18;
+  --saffron-700: #fdba74;
+  --saffron-800: #fdba74;   /* text step must be light here, not dark */
+  --saffron-900: #fed7aa;
+
+  /* ---- semantic surfaces ------------------------------------------- */
+  --color-background:     #0c1425;
+  --color-surface:        #141d30;
+  --color-surface-raised: #1a2438;
+  --color-surface-sunken: #0a1120;
+  --color-surface-glass:  rgba(20, 29, 48, 0.86);
+  --color-surface-glass-solid: rgba(20, 29, 48, 0.97);
+
+  --color-foreground:  #e8eefb;
+  --color-muted-fg:    #97a6c2;   /* 6.9:1 on surface */
+  --color-subtle-fg:   #8492ae;
+
+  --color-border:        #253048;
+  --color-border-strong: #33415e;
+
+  --color-primary:       #7d95ff;
+  --color-primary-hover: #93a9ff;
+  --color-primary-soft:  #1c2647;
+  --color-ring:          #8299ff;
+  /* Primary is light on dark, so text sitting ON it must be dark (6.7:1).
+     White would give 2.8:1 — the failure the audit caught on the active tab. */
+  --color-on-primary:    #0c1425;
+  --color-danger-solid:  #dc2626;
+
+  --color-accent:      #22d3ee;
+  --color-accent-soft: #10303a;
+
+  /* Status colours lighten and their tints go translucent-dark, so the
+     pastel chips do not glow on a dark ground. */
+  --color-success:      #34d399;
+  --color-success-mid:  #34d399;
+  --color-success-soft: #10312a;
+  --color-success-fg:   #6ee7b7;
+
+  --color-warning:      #fbbf24;
+  --color-warning-mid:  #fbbf24;
+  --color-warning-soft: #3a2b10;
+  --color-warning-fg:   #fcd34d;
+
+  --color-danger:       #f87171;
+  --color-danger-mid:   #f87171;
+  --color-danger-soft:  #3a1d1f;
+  --color-danger-fg:    #fca5a5;
+
+  --color-info:      #38bdf8;
+  --color-info-soft: #102b3d;
+
+  /* ---- sidebar ------------------------------------------------------
+     Everything is dark now, so the sidebar can no longer rely on contrast
+     against a light page. It sits slightly *below* the page instead, with a
+     visible edge. */
+  --gradient-sidebar:  linear-gradient(178deg, #080e1c 0%, #0a1120 60%, #0b1324 100%);
+  --sidebar-bg:        #0a1120;
+  --sidebar-fg:        rgba(255, 255, 255, 0.72);
+  --sidebar-fg-strong: #ffffff;
+  --sidebar-fg-dim:    rgba(255, 255, 255, 0.5);
+  --sidebar-border:    rgba(255, 255, 255, 0.07);
+  --sidebar-hover:     rgba(255, 255, 255, 0.06);
+  --sidebar-active:    rgba(125, 149, 255, 0.18);
+  --sidebar-label:     rgba(157, 177, 255, 0.72);
+  --sidebar-accent:    var(--brand-300);
+  --sidebar-user-bg:   rgba(255, 255, 255, 0.04);
+  --sidebar-brand:     linear-gradient(96deg, #ffffff 0%, #c2d1ff 100%);
+  --sidebar-badge-bg:  rgba(249, 125, 22, 0.2);
+  --sidebar-badge-fg:  #fdc074;
+  --sidebar-badge-bd:  rgba(249, 125, 22, 0.32);
+
+  --role-admin-bg:  rgba(124, 58, 237, 0.28);
+  --role-admin-fg:  #c4b5fd;
+  --role-editor-bg: rgba(76, 99, 240, 0.3);
+  --role-editor-fg: #9db1ff;
+  --role-author-bg: rgba(6, 182, 212, 0.22);
+  --role-author-fg: #67e8f9;
+
+  /* ---- gradients ---------------------------------------------------- */
+  --gradient-header:    linear-gradient(120deg, #1b2450 0%, #2f3f9e 55%, #4459d8 100%);
+  --gradient-card-blue: linear-gradient(145deg, #182135 0%, #1d2942 100%);
+  --gradient-btn:       linear-gradient(135deg, #4a60dd 0%, #4356d0 55%, #3a4cc0 100%);
+  --gradient-btn-hover: linear-gradient(135deg, #5670e8 0%, #4a60dd 55%, #4356d0 100%);
+  --gradient-mesh:      radial-gradient(1100px 520px at 8% -12%, rgba(125, 149, 255, 0.14), transparent 60%),
+                        radial-gradient(900px 480px at 96% 0%, rgba(34, 211, 238, 0.10), transparent 58%),
+                        radial-gradient(760px 520px at 50% 116%, rgba(167, 139, 250, 0.10), transparent 62%);
+
+  /* Shadows carry almost no weight on dark; lean on borders instead and
+     deepen the shadow so elevation still reads. */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.32), 0 16px 36px rgba(0, 0, 0, 0.48);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.36), 0 28px 60px rgba(0, 0, 0, 0.55);
+  --shadow-primary: 0 4px 14px rgba(79, 102, 226, 0.4);
+  --shadow-inset-t: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Colour-scheme hint so form controls, scrollbars and the caret follow suit */
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+
+/* Denser metrics on small screens */
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 58px;
+    --text-base: 15px;
+    --text-lg: 17px;
+  }
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+  /* Never allow the page itself to scroll sideways on mobile */
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  line-height: inherit;
+  color: inherit;
+  /* Removes the 300ms tap delay on touch devices */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled { cursor: not-allowed; }
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* iOS zooms the viewport when a focused input is under 16px. Force 16px on mobile. */
+@media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a { color: inherit; text-decoration: none; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+/* Numeric columns stay aligned and stop jittering as values change */
+table, .tabular, [data-tabular] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Devanagari text picks up the right face automatically */
+:lang(hi) { font-family: var(--font-hindi); }
+
+/* ===================== FOCUS (accessibility) ===================== */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-toast);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 10px 18px;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ===================== TOUCH TARGETS ===================== */
+/* Anything interactive clears 44px on touch devices (Apple HIG / Material).
+   NOTE: this sets min-height only. A round button (border-radius: 50%) whose
+   width is content-sized will be stretched into an oval — give such buttons an
+   explicit equal width/height under (pointer: coarse). */
+@media (pointer: coarse) {
+  button,
+  [role='button'],
+  a[href],
+  select,
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-height: 44px;
+  }
+
+  /* Icon-only controls get a square target */
+  button:where(.iconBtn, [data-icon-only]) {
+    min-width: 44px;
+  }
+}
+
+/* ===================== UTILITY ANIMATIONS ===================== */
+.fade-in {
+  animation: fadeIn 240ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.slide-up {
+  animation: slideUp 280ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-anim {
+  animation: dropDown 200ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  transform-origin: top;
+}
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Staggered list entrance — 40ms cadence, capped so long lists stay snappy */
+.stagger > * {
+  animation: fadeIn 260ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(6) { animation-delay: 200ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 240ms; }
+
+/* Skeleton shimmer for loads over ~300ms */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--neutral-100) 25%,
+    var(--neutral-200) 37%,
+    var(--neutral-100) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0 50%; }
+}
+
+/* ===================== SCRIM (drawers / modals) ===================== */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 36, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: var(--z-scrim);
+  animation: fadeIn 200ms ease-out forwards;
+  border: none;
+  width: 100%;
+  padding: 0;
+}
+
+/* Locks background scroll while a drawer or modal is open.
+   Deliberately no `touch-action: none` here — it inherits into the drawer
+   and would kill touch scrolling inside it on iOS. `overflow: hidden` plus
+   `overscroll-behavior: contain` on the panel is enough. */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ===================== SCROLLBAR ===================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-300) transparent;
+}
+::-webkit-scrollbar       { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+  background-clip: content-box;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--sidebar-border);
+  background-clip: content-box;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--sidebar-fg-dim);
+  background-clip: content-box;
+}
+
+/* Momentum scrolling inside panes on iOS */
+.sidebar-scroll,
+main {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===================== PRINT ===================== */
+@media print {
+  .no-print,
+  aside,
+  header { display: none !important; }
+  body { background: #fff; }
+}

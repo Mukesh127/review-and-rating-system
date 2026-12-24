@@ -1,0 +1,366 @@
+/* ===================== PAGE ===================== */
+.pageContainer {
+  padding: 24px 28px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  gap: var(--space-4);
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-foreground);
+  margin-bottom: 3px;
+  font-weight: 700;
+}
+
+.pageSub {
+  font-size: var(--text-sm);
+  color: var(--color-muted-fg);
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gradient-btn);
+  color: white;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: all var(--ease-normal);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.addBtn:hover {
+  background: var(--gradient-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+}
+
+/* ===================== FILTER BAR ===================== */
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  /* No card chrome: three pills and a select do not need a panel of their own */
+  padding: 0 2px;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filterIcon {
+  color: var(--color-muted-fg);
+  margin-right: 2px;
+}
+
+.filterPill {
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-muted-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease-normal);
+}
+
+.filterPill:hover {
+  border-color: var(--brand-300);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.filterActive {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.filterActive:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sortLabel {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  font-weight: 600;
+}
+
+/* Width hint only — appearance comes from SelectMenu so every dropdown in
+   the app stays identical. */
+.sortSelect {
+  width: auto;
+  min-width: 150px;
+}
+
+.countTag {
+  font-size: 12px;
+  color: var(--color-muted-fg);
+  font-weight: 500;
+}
+
+/* =====================================================================
+   DENSE LIST
+   Was a 2-up grid of 265px cards: with three articles that left most of
+   the viewport empty, and each card triple-encoded its status (coloured
+   top stripe + pill + button label) while carrying a 2-line excerpt that
+   added bulk without helping anyone scan a review queue.
+   One row per article instead — ~64px, full width, everything on one line.
+   ===================================================================== */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: 12px var(--space-4);
+  min-height: 64px;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  transition: background var(--ease-fast), border-color var(--ease-fast);
+}
+
+.row:hover { background: var(--neutral-50); }
+.row:hover .action { color: var(--color-primary); opacity: 1; }
+
+/* Status colour rides the left edge — one signal, not three */
+.row[data-state='pending']  { border-left-color: var(--color-warning-mid); }
+.row[data-state='reviewed'] { border-left-color: var(--color-success-mid); }
+
+/* ---- status ---- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: 92px;
+  flex-shrink: 0;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  background: var(--neutral-300);
+}
+
+.row[data-state='pending']  .statusDot { background: var(--color-warning-mid); }
+.row[data-state='reviewed'] .statusDot { background: var(--color-success-mid); }
+
+.statusText {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--color-muted-fg);
+  white-space: nowrap;
+}
+
+.row[data-state='pending']  .statusText { color: var(--color-warning-fg); }
+.row[data-state='reviewed'] .statusText { color: var(--color-success-fg); }
+
+/* ---- titles ---- */
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.titleEn {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--color-foreground);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  /* One line: the full title is one tap away, and truncating keeps the
+     row rhythm even when titles vary wildly in length */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titleHi {
+  font-family: var(--font-hindi);
+  font-size: 12px;
+  color: var(--color-muted-fg);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- meta ---- */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--color-muted-fg);
+  background: var(--neutral-100);
+  border-radius: var(--radius-xs);
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.avg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-warning-fg);
+  white-space: nowrap;
+}
+
+.date {
+  font-size: 12px;
+  color: var(--color-muted-fg);
+  white-space: nowrap;
+  width: 88px;
+  text-align: right;
+}
+
+/* ---- action ---- */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--color-muted-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: 74px;
+  justify-content: flex-end;
+  transition: color var(--ease-fast);
+}
+
+/* No hover on touch — keep the affordance visible */
+@media (pointer: coarse) {
+  .action { color: var(--color-primary); }
+}
+
+/* ---- empty ---- */
+.emptyState {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--color-muted-fg);
+  font-size: 14px;
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+.pageContainer {
+  padding: var(--space-6) var(--page-gutter) var(--space-12);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  /* One line no longer fits — reflow to three: status+action, title, meta */
+  .row {
+    flex-wrap: wrap;
+    gap: 6px var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .status  { order: 1; width: auto; }
+  .action  { order: 2; width: auto; margin-left: auto; }
+  .titles  { order: 3; flex: 1 1 100%; }
+  .meta    { order: 4; flex: 1 1 100%; gap: var(--space-3); }
+
+  /* Room to breathe: let the title use two lines rather than truncating */
+  .titleEn { white-space: normal; }
+  .titleHi { white-space: normal; }
+
+  .date { width: auto; text-align: left; margin-left: auto; }
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .addBtn { width: 100%; justify-content: center; }
+
+  /* Filters scroll horizontally rather than stacking into a tall column */
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filterGroup {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .filterGroup::-webkit-scrollbar { display: none; }
+
+  .filterPill { flex-shrink: 0; min-height: 40px; }
+
+  .sortGroup { flex-shrink: 0; }
+}
+
+@media (max-width: 640px) {
+  .pageContainer { padding: var(--space-4) var(--page-gutter) var(--space-10); }
+
+  .list { border-radius: var(--radius-md); }
+
+  .countTag { display: none; }
+}

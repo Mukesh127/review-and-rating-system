@@ -1,0 +1,521 @@
+/* ===================== PAGE ===================== */
+.pageContainer {
+  padding: var(--space-6) var(--page-gutter) var(--space-12);
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-foreground);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+
+.pageSub {
+  font-size: var(--text-sm);
+  color: var(--color-muted-fg);
+  margin-top: 3px;
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--gradient-btn);
+  color: white;
+  padding: 11px 20px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  font-weight: 650;
+  font-size: 13.5px;
+  transition: background var(--ease-fast), transform var(--ease-fast), box-shadow var(--ease-fast);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-primary);
+}
+
+.addBtn:hover {
+  background: var(--gradient-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(53, 71, 220, 0.34);
+}
+
+.addBtn:active { transform: translateY(0); }
+
+/* ===================== TAB BAR ===================== */
+.tabBar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: var(--space-5);
+  background: var(--color-surface);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  width: fit-content;
+  max-width: 100%;
+  /* Scrolls rather than wrapping awkwardly on narrow screens */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar { display: none; }
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  min-height: 40px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-muted-fg);
+  cursor: pointer;
+  transition: background var(--ease-fast), color var(--ease-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tabBtn:hover:not(.tabActive) {
+  background: var(--neutral-50);
+  color: var(--neutral-700);
+}
+
+.tabActive {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgba(53, 71, 220, 0.3);
+}
+
+/* ===================== FILTER ROW ===================== */
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.selectGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.selectGroup label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-muted-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.dropdown {
+  padding: 9px 12px;
+  min-height: 42px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 13.5px;
+  color: var(--neutral-700);
+  outline: none;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+}
+
+.dropdown:focus-visible {
+  border-color: var(--brand-400);
+  box-shadow: 0 0 0 3px rgba(111, 136, 251, 0.2);
+  outline: none;
+}
+
+/* ===================== TABLE CARD ===================== */
+.tableCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+  overscroll-behavior-x: contain;
+}
+
+.fullTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+/* Header */
+.fullTable th {
+  text-align: left;
+  padding: 13px 20px;
+  background: var(--neutral-50);
+  color: var(--color-muted-fg);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+/* ---- sortable headers ---- */
+.fullTable th { padding: 0; }
+
+.sortHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 13px 20px;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.sortHeader:hover { color: var(--color-foreground); background: var(--neutral-100); }
+
+.sortActive { color: var(--color-primary); }
+
+/* Idle icon is dim so the active column reads first */
+.sortIcon { opacity: 0.45; flex-shrink: 0; }
+.sortActive .sortIcon { opacity: 1; }
+
+.actionHeader { padding: 13px 20px !important; }
+
+/* Body cells */
+.fullTable td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--neutral-100);
+  vertical-align: middle;
+  font-size: 13.5px;
+  color: var(--neutral-700);
+}
+
+.fullTable tbody tr:last-child td { border-bottom: none; }
+
+.fullTable tbody tr {
+  transition: background var(--ease-fast);
+  cursor: pointer;
+  position: relative;
+}
+
+.fullTable tbody tr:hover td {
+  background: var(--brand-50);
+}
+
+/* Left accent stripe on row hover */
+.fullTable tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--brand-400);
+}
+
+/* Title cell */
+.titleCell { max-width: 400px; }
+
+.mainTitle {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin-bottom: 3px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+.subTitle {
+  font-family: var(--font-hindi);
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  line-height: 1.45;
+}
+
+/* Revision badge inline under title */
+.revisionBadgeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--saffron-700);
+  background: var(--saffron-50);
+  border: 1px solid var(--saffron-200);
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+}
+
+/* Date cell */
+.dateCell {
+  font-size: 13px;
+  color: var(--color-muted-fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rating cell */
+.ratingValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ratingCount {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted-fg);
+  font-family: var(--font-body);
+}
+
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger  { color: var(--color-danger); }
+
+.unratedDash {
+  /* "not rated" is information, not decoration — neutral-300 vanishes on dark */
+  color: var(--color-muted-fg);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Actions */
+.actionHeader { text-align: right !important; }
+
+.actionCell {
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Keeps delete a deliberate target rather than 4px from edit */
+.actionDivider {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  margin: 0 8px;
+  vertical-align: middle;
+  background: var(--color-border);
+}
+
+.iconActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
+  color: var(--color-muted-fg);
+  border-radius: var(--radius-sm);
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.iconActionBtn:hover {
+  background: var(--neutral-100);
+  color: var(--color-primary);
+}
+
+.dangerBtn:hover {
+  color: var(--color-danger) !important;
+  background: var(--color-danger-soft) !important;
+}
+
+.iconActionBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Empty row */
+.emptyTable {
+  text-align: center !important;
+  padding: 64px 20px !important;
+  color: var(--color-muted-fg) !important;
+  font-size: 14px !important;
+  background: none !important;
+}
+
+/* =====================================================================
+   RESPONSIVE — below 860px each table row becomes a stacked card.
+   Header labels are re-emitted per cell from the td's data-label.
+   ===================================================================== */
+@media (max-width: 860px) {
+  .tableCard {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .fullTable {
+    min-width: 0;
+    display: block;
+  }
+
+  .fullTable thead {
+    /* Visually hidden but still announced to screen readers */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fullTable tbody { display: flex; flex-direction: column; gap: var(--space-3); }
+
+  .fullTable tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-2) 0;
+    transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+  }
+
+  .fullTable tbody tr:active {
+    border-color: var(--brand-300);
+    box-shadow: var(--shadow-md);
+  }
+
+  .fullTable tbody tr:hover td { background: none; }
+  .fullTable tbody tr:hover td:first-child { box-shadow: none; }
+
+  .fullTable td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 9px var(--space-4);
+    border-bottom: none;
+    text-align: right;
+    min-height: 0;
+  }
+
+  /* Re-emit the column name alongside each value */
+  .fullTable td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-subtle-fg);
+    text-align: left;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /*
+    Metadata pairs up two-per-line with the label above the value. Stacking
+    all four as full-width label/value rows made each card 402px tall — with
+    15 articles that is ~6000px of scrolling.
+  */
+  .fullTable td[data-label='Category'],
+  .fullTable td[data-label='Author'],
+  .fullTable td[data-label='Status'],
+  .fullTable td[data-label='Panel Rating'],
+  .fullTable td[data-label='Date'],
+  .fullTable td[data-label='Email'],
+  .fullTable td[data-label='Role'] {
+    flex: 1 1 42%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 4px;
+    text-align: left;
+    padding: 8px var(--space-4);
+  }
+
+  /* Title cell becomes the card heading — full width, no label */
+  .fullTable td.titleCell {
+    flex: 1 1 100%;
+    display: block;
+    max-width: none;
+    text-align: left;
+    padding: var(--space-3) var(--space-4) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-2);
+  }
+
+  .fullTable td.titleCell::before { content: none; }
+
+  .mainTitle { font-size: 15px; }
+
+  /* Actions pin to the card footer as a full-width row, buttons grouped at
+     the right and flush with the card's content edge. */
+  .fullTable td.actionCell,
+  .fullTable td:has(.actionCell) {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-1);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  /* The "ACTIONS" caption is chrome for two icon buttons — it pushed them
+     into the middle of the row and left the pencil stranded. The buttons
+     carry aria-labels, so nothing is lost by dropping it. */
+  .fullTable td.actionCell::before,
+  .fullTable td:has(.actionCell)::before {
+    content: none;
+  }
+
+  .iconActionBtn { width: 44px; height: 44px; margin-left: 0; }
+
+  /* Tighter divider now that the row is compact */
+  .actionDivider { margin: 0 var(--space-1); }
+
+  .emptyTable {
+    display: block !important;
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 48px 20px !important;
+  }
+
+  .emptyTable::before { content: none !important; }
+}
+
+@media (max-width: 640px) {
+  .pageContainer { padding: var(--space-4) var(--page-gutter) var(--space-10); }
+
+  .pageHeader { gap: var(--space-3); }
+
+  .addBtn { width: 100%; }
+
+  .filtersRow { flex-direction: column; gap: var(--space-3); }
+
+  .selectGroup { flex: 1 1 auto; width: 100%; }
+}

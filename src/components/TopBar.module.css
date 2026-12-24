@@ -1,0 +1,433 @@
+/* ===================== SHELL ===================== */
+.topbar {
+  height: var(--topbar-h);
+  min-height: var(--topbar-h);
+  background: var(--color-surface-glass);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-gutter);
+  padding-top: var(--safe-top);
+  box-sizing: content-box;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ===================== DRAWER TRIGGER ===================== */
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground);
+  flex-shrink: 0;
+  transition: background var(--ease-fast);
+}
+
+.menuBtn:hover { background: var(--neutral-100); }
+.menuBtn:active { background: var(--neutral-200); }
+
+/* ===================== BACK =====================
+   Shown only under 640px, which is exactly where the breadcrumb disappears
+   and the screen would otherwise have no visible way back. */
+.backBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -4px;
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground);
+  flex-shrink: 0;
+  transition: background var(--ease-fast);
+}
+
+.backBtn:hover { background: var(--neutral-100); }
+.backBtn:active { background: var(--neutral-200); }
+
+/* ===================== BREADCRUMB ===================== */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13.5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.homeIcon {
+  color: var(--color-subtle-fg);
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.crumbItem {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.crumbSep {
+  color: var(--neutral-300);
+  flex-shrink: 0;
+}
+
+.crumbLink {
+  color: var(--color-muted-fg);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: color var(--ease-fast);
+  white-space: nowrap;
+  padding: 4px 2px;
+  border-radius: var(--radius-xs);
+}
+
+.crumbLink:hover { color: var(--color-primary); }
+
+.crumbCurrent {
+  color: var(--color-foreground);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile-only page title */
+.mobileTitle {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===================== ACTIONS ===================== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ===================== ICON BUTTON ===================== */
+.iconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted-fg);
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.iconBtn:hover   { background: var(--neutral-100); color: var(--color-foreground); }
+.iconBtnActive   { background: var(--color-primary-soft); color: var(--color-primary); }
+
+/* ===================== NOTIFICATION BADGE ===================== */
+.notifBadge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 17px;
+  height: 17px;
+  background: var(--color-danger-solid);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===================== NOTIFICATION DROPDOWN ===================== */
+.notifWrap { position: relative; }
+
+/* Fixed, not absolute: the panel is portaled to <body>, so it anchors to the
+   viewport rather than to the bell. Offsets mirror the topbar metrics. */
+.notifDropdown {
+  position: fixed;
+  top: calc(var(--topbar-h) + var(--safe-top) + 10px);
+  right: var(--page-gutter);
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  z-index: var(--z-modal);
+  overflow: hidden;
+  transform-origin: top right;
+  animation: notifPopIn 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes notifPopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scrim — only painted on small screens (see the media query below) */
+.notifScrim {
+  display: none;
+}
+
+.notifHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 15px 16px 13px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-foreground);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notifHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notifCount {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+/* Explicit dismiss — tap-outside alone is not a discoverable affordance */
+.notifPanelClose {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: -6px -6px -6px 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted-fg);
+  transition: background var(--ease-fast), color var(--ease-fast);
+}
+
+.notifPanelClose:hover {
+  background: var(--neutral-100);
+  color: var(--color-foreground);
+}
+
+.notifList {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 5px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notifItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  background: var(--neutral-50);
+  transition: background var(--ease-fast);
+}
+
+.notifItem:hover { background: var(--neutral-100); }
+
+.notif-system { border-left-color: var(--brand-400); }
+.notif-alert  { border-left-color: var(--color-warning-mid); }
+.notif-info   { border-left-color: var(--color-success-mid); }
+
+.notifItemContent { flex: 1; min-width: 0; }
+
+.notifTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+
+.notifDetail {
+  font-size: 12.5px;
+  color: var(--color-muted-fg);
+  line-height: 1.45;
+}
+
+.notifClose {
+  color: var(--color-subtle-fg);
+  border-radius: var(--radius-xs);
+  padding: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--ease-fast), background var(--ease-fast);
+}
+
+.notifClose:hover { color: var(--color-foreground); background: var(--neutral-200); }
+
+.notifEmpty {
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--color-muted-fg);
+}
+
+/* ===================== AVATAR ===================== */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+  transition: transform var(--ease-fast), box-shadow var(--ease-fast);
+}
+
+.avatar:hover { transform: scale(1.05); box-shadow: var(--shadow-sm); }
+
+/* White initials sit on these, so the light stop must clear 4.5:1 —
+   the old -500 stops measured 4.2 (violet) and 2.4 (teal). */
+.avatar-admin  { background: linear-gradient(135deg, var(--violet-600), var(--violet-700)); }
+.avatar-editor { background: linear-gradient(135deg, var(--brand-600), var(--brand-800)); }
+.avatar-author { background: linear-gradient(135deg, var(--teal-700), #164e63); }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+
+/* Tablet and below: show the hamburger, keep breadcrumbs */
+@media (max-width: 1023px) {
+  .menuBtn { display: flex; }
+}
+
+/* Small screens: breadcrumbs don't fit — swap for a single page title */
+@media (max-width: 640px) {
+  .breadcrumb { display: none; }
+  .mobileTitle { display: block; }
+  .backBtn { display: flex; }
+
+  /* Three controls on the left now — tighten so the title keeps its room */
+  .topbar { gap: 8px; }
+  .menuBtn { margin-right: -4px; }
+
+  /* A floating panel over live content reads as broken on a phone.
+     Promote it to a bottom sheet: scrim behind, docked to the bottom edge,
+     with an explicit close button. Matches the app's other sheets. */
+  .notifScrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 36, 0.5);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: var(--z-scrim);
+    animation: scrimIn 200ms ease-out both;
+  }
+
+  .notifDropdown {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    /* Clear the desktop cap, or the sheet sits ~24px short of the edge */
+    max-width: none;
+    max-height: 78dvh;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: var(--safe-bottom);
+    z-index: var(--z-modal);
+    animation: notifSheetIn 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  /* Grab handle */
+  .notifDropdown::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--neutral-300);
+    margin: 10px auto 2px;
+    flex-shrink: 0;
+  }
+
+  .notifHeader {
+    padding: 12px 18px 13px;
+    font-size: 15px;
+  }
+
+  .notifPanelClose { display: flex; }
+
+  .notifList {
+    padding: 10px 12px 16px;
+    gap: 8px;
+    max-height: none;
+    flex: 1;
+  }
+
+  .notifItem { padding: 13px 14px; }
+
+  .notifEmpty { padding: 40px 24px; }
+
+  .avatar { width: 34px; height: 34px; }
+}
+
+@keyframes scrimIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes notifSheetIn {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notifDropdown,
+  .notifScrim { animation: none; }
+}
